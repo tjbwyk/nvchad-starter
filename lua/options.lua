@@ -4,3 +4,10 @@ require "nvchad.options"
 
 -- local o = vim.o
 -- o.cursorlineopt ='both' -- to enable cursorline!
+
+local opt = vim.opt
+
+opt.expandtab = true -- use spaces instead of tabs
+opt.relativenumber = true -- show relative line numbers
+opt.wrap = false -- disable line wrapping
+opt.whichwrap = "b,s"

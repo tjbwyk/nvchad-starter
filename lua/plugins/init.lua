@@ -1,7 +1,7 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
+    event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",
   },
 
@@ -15,14 +15,143 @@ return {
 
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
+  {
+  	"nvim-treesitter/nvim-treesitter",
+  	opts = {
+  		ensure_installed = {
+        "vim",
+        "lua",
+        "cpp",
+        "c",
+        "python",
+        "json",
+        "json5",
+        "cmake",
+  		},
+  	},
+  },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  {
+    "zbirenbaum/copilot.lua",
+    cmd = "Copilot",
+    build = ":Copilot auth",
+    config = function()
+      require("copilot").setup({
+        suggestion = { enabled = false },
+        panel = {enabled = false },
+      })
+    end,
+  },
+
+  {
+    "zbirenbaum/copilot-cmp",
+    event = "InsertEnter",
+    dependencies = {
+      "zbirenbaum/copilot.lua",
+      "hrsh7th/nvim-cmp",
+    },
+    config = function ()
+      require("copilot_cmp").setup()
+    end
+  },
+
+  {
+    "hrsh7th/nvim-cmp",
+    opts = {
+      sources = {
+        { name = "copilot" },
+        { name = "nvim_lsp" },
+        { name = "luasnip" },
+        { name = "buffer" },
+        { name = "nvim_lua" },
+        { name = "path" }
+      },
+    },
+  },
+
+  {
+    "CopilotC-Nvim/CopilotChat.nvim",
+    dependencies = {
+      { "zbirenbaum/copilot.lua" },
+      { "nvim-lua/plenary.nvim", branch = "master" },
+    },
+    build = "make tiktoken",
+    cmd = {
+      "CopilotChat",       -- main entrypoint
+      "CopilotChatOpen",
+      "CopilotChatClose",
+      "CopilotChatToggle",
+      "CopilotChatStop",
+      "CopilotChatReset",
+      "CopilotChatSave",
+      "CopilotChatLoad",
+      "CopilotChatPrompts",
+      "CopilotChatModels",
+      "CopilotChatAgents",
+    },
+    opts = {
+      mappings = {
+        reset = {
+          normal = "<C-r>",
+          insert = "<C-r>",
+        },
+      },
+    },
+    config = function(_, opts)
+      require("CopilotChat").setup(opts)
+    end,
+  },
+
+  {
+    "mfussenegger/nvim-dap",
+    cmd = {
+      "DapContinue",
+      "DapStepOver",
+      "DapStepInto",
+      "DapStepOut",
+      "DapToggleBreakpoint",
+      "DapSetBreakpoint",
+      "DapListBreakpoints",
+      "DapClearBreakpoints",
+      "DapTerminate",
+      "DapRestartFrame",
+    },
+    config = function()
+    end,
+    lazy = false,
+  },
+
+  {
+    "rcarriga/nvim-dap-ui",
+    dependencies = {
+      "mfussenegger/nvim-dap",
+    },
+    config = function()
+      require("dapui").setup()
+    end,
+  },
+
+  {
+    "theHamsta/nvim-dap-virtual-text",
+    dependencies = {
+      "mfussenegger/nvim-dap",
+    },
+    config = function()
+      require("nvim-dap-virtual-text").setup()
+    end,
+  },
+
+  {
+    "sindrets/diffview.nvim",
+    cmd = "DiffviewOpen",
+    config = function()
+      require("diffview").setup {
+        view = {
+          merge_tool = {
+            layout = "diff4_mixed",
+          },
+        },
+      }
+    end,
+  },
 }
