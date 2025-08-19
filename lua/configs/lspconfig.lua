@@ -1,6 +1,6 @@
 require("nvchad.configs.lspconfig").defaults()
 
-local servers = { "lua_ls", "clangd", "pylsp", "clang-format", "cmake", "verible" }
+local servers = { "lua_ls", "clangd", "pylsp", "cmake", "verible" }
 vim.lsp.enable(servers)
 
 -- read :h vim.lsp.config for changing options of lsp servers
@@ -17,3 +17,5 @@ vim.lsp.config("pylsp", {
     },
   },
 })
+
+vim.lsp.set_log_level("OFF")

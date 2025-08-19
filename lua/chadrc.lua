@@ -24,4 +24,10 @@ M.ui = {
 --      }
 }
 
+M.mason = {
+  pkgs = {
+    "clang-format@18.1.8",
+  }
+}
+
 return M
