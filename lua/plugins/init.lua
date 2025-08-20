@@ -1,7 +1,7 @@
 return {
   {
     "stevearc/conform.nvim",
-    event = 'BufWritePre', -- uncomment for format on save
+    event = "BufWritePre", -- uncomment for format on save
     opts = require "configs.conform",
   },
 
@@ -16,9 +16,9 @@ return {
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
   {
-  	"nvim-treesitter/nvim-treesitter",
-  	opts = {
-  		ensure_installed = {
+    "nvim-treesitter/nvim-treesitter",
+    opts = {
+      ensure_installed = {
         "vim",
         "lua",
         "cpp",
@@ -27,8 +27,8 @@ return {
         "json",
         "json5",
         "cmake",
-  		},
-  	},
+      },
+    },
   },
 
   {
@@ -36,10 +36,10 @@ return {
     cmd = "Copilot",
     build = ":Copilot auth",
     config = function()
-      require("copilot").setup({
+      require("copilot").setup {
         suggestion = { enabled = false },
-        panel = {enabled = false },
-      })
+        panel = { enabled = false },
+      }
     end,
   },
 
@@ -50,9 +50,9 @@ return {
       "zbirenbaum/copilot.lua",
       "hrsh7th/nvim-cmp",
     },
-    config = function ()
+    config = function()
       require("copilot_cmp").setup()
-    end
+    end,
   },
 
   {
@@ -64,7 +64,7 @@ return {
         { name = "luasnip" },
         { name = "buffer" },
         { name = "nvim_lua" },
-        { name = "path" }
+        { name = "path" },
       },
     },
   },
@@ -77,7 +77,7 @@ return {
     },
     build = "make tiktoken",
     cmd = {
-      "CopilotChat",       -- main entrypoint
+      "CopilotChat", -- main entrypoint
       "CopilotChatOpen",
       "CopilotChatClose",
       "CopilotChatToggle",
@@ -106,28 +106,35 @@ return {
     "mfussenegger/nvim-dap",
     cmd = {
       "DapContinue",
-      "DapStepOver",
+      "DapNew",
+      "DapRestartFrame",
       "DapStepInto",
       "DapStepOut",
-      "DapToggleBreakpoint",
-      "DapSetBreakpoint",
-      "DapListBreakpoints",
+      "DapStepOver",
+      "DapPause",
+      "DapEval",
+      "DapToggleRepl",
       "DapClearBreakpoints",
-      "DapTerminate",
-      "DapRestartFrame",
+      "DapToggleBreakpoint",
     },
     config = function()
+      require "configs.dap"
     end,
     lazy = false,
+  },
+
+  {
+    "nvim-neotest/nvim-nio",
   },
 
   {
     "rcarriga/nvim-dap-ui",
     dependencies = {
       "mfussenegger/nvim-dap",
+      "nvim-neotest/nvim-nio",
     },
     config = function()
-      require("dapui").setup()
+      require "configs.dapui"
     end,
   },
 
