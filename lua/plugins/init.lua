@@ -120,7 +120,7 @@ return {
     config = function()
       require "configs.dap"
     end,
-    lazy = false,
+    lazy = true,
   },
 
   {
@@ -146,6 +146,39 @@ return {
     config = function()
       require("nvim-dap-virtual-text").setup()
     end,
+  },
+
+  {
+    "mfussenegger/nvim-dap-python",
+    ft = "python",
+    dependencies = {
+      "mfussenegger/nvim-dap",
+      "rcarriga/nvim-dap-ui",
+    },
+    config = function()
+      require("dap-python").setup "python"
+    end,
+  },
+
+  {
+    "nvim-neotest/neotest",
+    dependencies = {
+      "nvim-neotest/nvim-nio",
+      "nvim-lua/plenary.nvim",
+      "antoinemadec/FixCursorHold.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    config = function()
+      require "configs.neotest"
+    end,
+  },
+
+  {
+    "nvim-neotest/neotest-python",
+    ft = "python",
+    dependencies = {
+      "nvim-neotest/neotest",
+    },
   },
 
   {

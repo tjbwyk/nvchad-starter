@@ -1,7 +1,7 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    python = { "yapf" },
+    -- python = { "yapf" },
     cpp = { "clang_format" },
   },
 

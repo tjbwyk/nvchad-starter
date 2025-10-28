@@ -27,6 +27,7 @@ M.ui = {
 M.mason = {
   pkgs = {
     "clang-format",
+    "debugpy",
   },
 }
 

@@ -11,3 +11,7 @@ opt.expandtab = true -- use spaces instead of tabs
 opt.relativenumber = true -- show relative line numbers
 opt.wrap = false -- disable line wrapping
 opt.whichwrap = "b,s"
+
+opt.foldmethod = "expr"
+opt.foldexpr = "nvim_treesitter#foldexpr()"
+opt.foldlevel = 99 -- start with all folds open

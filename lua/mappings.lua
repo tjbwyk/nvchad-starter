@@ -8,10 +8,10 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
 -- Resize windows
-map({ "i", "n" }, "<C-k>", "<cmd> resize +2 <cr>", { desc = "Increase window height" })
-map({ "i", "n" }, "<C-j>", "<cmd> resize -2 <cr>", { desc = "Decrease window height" })
-map({ "i", "n" }, "<C-l>", "<cmd> vertical resize +2 <cr>", { desc = "Increase window width" })
-map({ "i", "n" }, "<C-h>", "<cmd> vertical resize -2 <cr>", { desc = "Decrease window width" })
+map("n", "<C-k>", "<cmd> resize +2 <cr>", { desc = "Increase window height" })
+map("n", "<C-j>", "<cmd> resize -2 <cr>", { desc = "Decrease window height" })
+map("n", "<C-l>", "<cmd> vertical resize +2 <cr>", { desc = "Increase window width" })
+map("n", "<C-h>", "<cmd> vertical resize -2 <cr>", { desc = "Decrease window width" })
 
 -- LSP
 map("n", "<leader>a", "<cmd> LspClangdSwitchSourceHeader <cr>", { desc = "Switch Source/Header (C/C++)" })
