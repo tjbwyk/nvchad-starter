@@ -28,6 +28,7 @@ M.mason = {
   pkgs = {
     "clang-format",
     "debugpy",
+    "autopep8",
   },
 }
 

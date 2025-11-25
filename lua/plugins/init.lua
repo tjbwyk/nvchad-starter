@@ -194,4 +194,33 @@ return {
       }
     end,
   },
+
+  {
+    "petertriho/nvim-scrollbar",
+    dependencies = {
+      "kevinhwang91/nvim-hlslens",
+    },
+    event = "BufEnter",
+    config = function()
+      require("scrollbar").setup()
+    end,
+  },
+
+  {
+    "kevinhwang91/nvim-hlslens",
+    config = function()
+      -- require('hlslens').setup() is not required
+      require("scrollbar.handlers.search").setup {
+        -- hlslens config overrides
+      }
+    end,
+  },
+
+  {
+    "lewis6991/gitsigns.nvim",
+    config = function()
+      require("gitsigns").setup()
+      require("scrollbar.handlers.gitsigns").setup()
+    end,
+  },
 }
