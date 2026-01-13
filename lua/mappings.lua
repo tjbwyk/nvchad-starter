@@ -15,6 +15,7 @@ map("n", "<C-h>", "<cmd> vertical resize -2 <cr>", { desc = "Decrease window wid
 
 -- LSP
 map("n", "<leader>a", "<cmd> LspClangdSwitchSourceHeader <cr>", { desc = "Switch Source/Header (C/C++)" })
+map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "LSP Code Action" })
 
 -- Telescope
 map("n", "<leader>fr", "<cmd> Telescope resume <cr>", { desc = "Resume last search" })
