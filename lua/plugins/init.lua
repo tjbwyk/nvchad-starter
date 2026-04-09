@@ -70,14 +70,14 @@ return {
   },
   {
     "olimorris/codecompanion.nvim",
-    version = "^19.8.0",
+    version = "^19.10.0",
     cmd = {
       "CodeCompanion",
       "CodeCompanionActions",
       "CodeCompanionChat",
     },
     opts = {
-      strategies = {
+      interactions = {
         chat = { adapter = "copilot" },
         inline = { adapter = "copilot" },
         cmd = { adapter = "copilot" },
