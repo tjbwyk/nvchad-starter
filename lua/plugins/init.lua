@@ -68,59 +68,25 @@ return {
       },
     },
   },
-
-  -- {
-  --   "CopilotC-Nvim/CopilotChat.nvim",
-  --   dependencies = {
-  --     { "zbirenbaum/copilot.lua" },
-  --     { "nvim-lua/plenary.nvim", branch = "master" },
-  --   },
-  --   build = "make tiktoken",
-  --   cmd = {
-  --     "CopilotChat", -- main entrypoint
-  --     "CopilotChatOpen",
-  --     "CopilotChatClose",
-  --     "CopilotChatToggle",
-  --     "CopilotChatStop",
-  --     "CopilotChatReset",
-  --     "CopilotChatSave",
-  --     "CopilotChatLoad",
-  --     "CopilotChatPrompts",
-  --     "CopilotChatModels",
-  --     "CopilotChatAgents",
-  --   },
-  --   opts = {
-  --     model = "gpt-5.1-codex",
-  --     mappings = {
-  --       reset = {
-  --         normal = "<C-r>",
-  --         insert = "<C-r>",
-  --       },
-  --     },
-  --   },
-  --   config = function(_, opts)
-  --     require("CopilotChat").setup(opts)
-  --   end,
-  -- },
   {
     "olimorris/codecompanion.nvim",
-    version = "^18.0.0",
+    version = "^19.8.0",
+    cmd = {
+      "CodeCompanion",
+      "CodeCompanionActions",
+      "CodeCompanionChat",
+    },
     opts = {
-      -- interactions = {
-      --   chat = {
-      --     adapter = "copilot",
-      --   },
-      --   inline = {
-      --     adapter = "copilot",
-      --   },
-      --   cmd = {
-      --     adapter = "copilot",
-      --   },
-      -- },
+      strategies = {
+        chat = { adapter = "copilot" },
+        inline = { adapter = "copilot" },
+        cmd = { adapter = "copilot" },
+      },
     },
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
+      "zbirenbaum/copilot.lua",
     },
     event = "InsertEnter",
   },

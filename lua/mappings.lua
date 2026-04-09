@@ -20,40 +20,9 @@ map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "LSP
 -- Telescope
 map("n", "<leader>fr", "<cmd> Telescope resume <cr>", { desc = "Resume last search" })
 
--- Copilot
--- map("n", "<leader>cc", "<cmd> CopilotChatToggle <cr>", { desc = "Toggle Copilot Chat" })
--- map(
---   "v",
---   "<leader>ce",
---   "<cmd> CopilotChatExplain <cr>",
---   { desc = "Write detailed explanation of selected code as paragraphs" }
--- )
--- map(
---   "v",
---   "<leader>cr",
---   "<cmd> CopilotChatReview <cr>",
---   { desc = "Comprehensive code review with line-specific issue reporting" }
--- )
--- map(
---   "v",
---   "<leader>cf",
---   "<cmd> CopilotChatFix <cr>",
---   { desc = "Identify problems and rewrite code with fixes and explanation" }
--- )
--- map(
---   "v",
---   "<leader>co",
---   "<cmd> CopilotChatOptimize <cr>",
---   { desc = "Improve performance and readability with optimization strategy" }
--- )
--- map("v", "<leader>cd", "<cmd> CopilotChatDocs <cr>", { desc = "Add documentation comments to selected code" })
--- map("v", "<leader>ct", "<cmd> CopilotChatTests <cr>", { desc = "Generate tests for selected code" })
--- map(
---   "n",
---   "<leader>cm",
---   "<cmd> CopilotChatCommit <cr>",
---   { desc = "Generate commit message with commitizen convention from staged changes" }
--- )
+-- CodeCompanion
+map({ "n", "v" }, "<leader>cc", "<cmd> CodeCompanionChat Toggle <cr>", { desc = "Toggle CodeCompanion chat" })
+map({ "n", "v" }, "<leader>cp", "<cmd> CodeCompanionActions <cr>", { desc = "Open CodeCompanion actions" })
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
